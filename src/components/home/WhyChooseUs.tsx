@@ -1,0 +1,5 @@
+import { FlaskConical, Leaf, Sparkles, Sun } from "lucide-react";
+import { Reveal } from "@/components/common/Reveal";
+import { SectionHeading } from "@/components/common/SectionHeading";
+const F = [[Sparkles, "Thoughtfully Formulated", "Every product starts with a clear purpose and a focused ingredient list."], [Leaf, "Nature-Inspired Ingredients", "The balance of nature guides how we think about skincare."], [FlaskConical, "Science-Led Skincare", "Our washes are built around the AHA, BHA and PHA acid families."], [Sun, "Everyday Skincare Essentials", "Products made to fit simply into your daily routine."]] as const;
+export const WhyChooseUs = () => <section className="section wrap grid gap-12 lg:grid-cols-[1fr_1.5fr]"><SectionHeading bold="Why choose" light="HARMELY HARVEST?" /><Reveal stagger className="grid gap-x-10 gap-y-10 sm:grid-cols-2">{F.map(([I, t, d]) => <div key={t}><I size={30} strokeWidth={1.4} aria-hidden /><h3 className="mt-4 text-lg font-bold">{t}</h3><p className="mt-2 leading-relaxed opacity-80">{d}</p></div>)}</Reveal></section>;

@@ -1,0 +1,297 @@
+{
+  "brand": {
+    "name": "HARMELY HARVEST",
+    "tagline": "Nature Meets Skincare Science",
+    "description": "Thoughtful everyday skincare, inspired by the balance of nature and science.",
+    "announcement": "Discover the science of beautiful skin | Shop HARMELY HARVEST",
+    "contact": {
+      "email": null,
+      "phone": null,
+      "address": null
+    },
+    "stores": {
+      "amazon": "https://www.amazon.in/stores/HARMELYHARVEST/page/259439C9-D8A2-479E-899A-32957CC21A92?lp_asin=B0GD7H4729",
+      "flipkart": "https://www.flipkart.com/harmely-harvest-3-aha-bha-glycolic-lactic-salicylic-acids-deeply-cleanses-reduces-acne-controls-excess-oil-brightens-skin-men-women-face-wash/p/itmb62c513dd21a3"
+    },
+    "social": {
+      "instagram": null,
+      "facebook": null,
+      "youtube": null
+    }
+  },
+  "categories": [
+    {
+      "id": "face-care",
+      "name": "Face Care",
+      "slug": "face-care"
+    },
+    {
+      "id": "body-care",
+      "name": "Body Care",
+      "slug": "body-care"
+    },
+    {
+      "id": "moisturizers",
+      "name": "Moisturizers",
+      "slug": "moisturizers"
+    },
+    {
+      "id": "serums",
+      "name": "Serums",
+      "slug": "serums"
+    },
+    {
+      "id": "hair-care",
+      "name": "Hair Care",
+      "slug": "hair-care"
+    }
+  ],
+  "testimonials": [],
+  "products": [
+    {
+      "id": "HH-FW-001",
+      "name": "3% AHA-BHA Face Wash",
+      "slug": "3-aha-bha-face-wash",
+      "category": "face-care",
+      "type": "Face wash",
+      "shortDescription": "Deep cleansing face wash with a 3% AHA-BHA formulation.",
+      "description": "A daily gel face wash with 3 exfoliating acids to cleanse deeply and help control oil.",
+      "price": 210,
+      "originalPrice": 399,
+      "priceNote": "Flipkart price seen on 2 Dec 2026. Final price is set by the marketplace.",
+      "currency": "INR",
+      "images": [
+        "/images/products/face-wash/fw-1.jpg",
+        "/images/products/face-wash/fw-2.jpg",
+        "/images/products/face-wash/fw-3.jpg",
+        "/images/products/face-wash/fw-4.jpg",
+        "/images/products/face-wash/fw-5.jpg",
+        "/images/products/face-wash/fw-6.jpg",
+        "/images/products/face-wash/fw-7.jpg",
+        "/images/products/face-wash/fw-8.jpg"
+      ],
+      "fallbackImage": "/images/products/face-wash/bottle.webp",
+      "model3D": null,
+      "shape": "face-wash",
+      "labelTexture": "/images/products/face-wash/label.webp",
+      "modelNote": null,
+      "isActive": true,
+      "netQuantity": "100 ml (3.38 oz)",
+      "skinType": "All skin types",
+      "shelfLife": null,
+      "manufacturer": null,
+      "ingredients": [
+        {
+          "name": "Glycolic Acid",
+          "amount": "1%",
+          "family": "AHA",
+          "description": "Exfoliates dead skin and helps brighten tone.",
+          "role": "Works on the surface, lifting dull, dead skin cells so skin looks brighter."
+        },
+        {
+          "name": "Lactic Acid",
+          "amount": "1%",
+          "family": "AHA",
+          "description": "Gently exfoliates, hydrates and smooths texture.",
+          "role": "Smooths texture while helping skin hold moisture."
+        },
+        {
+          "name": "Salicylic Acid",
+          "amount": "1%",
+          "family": "BHA",
+          "description": "Clears pores and helps control oil and acne.",
+          "role": "Works inside the pore, helping clear the oil and clogs that lead to blackheads."
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Deep Cleansing",
+          "text": "Three exfoliating acids cleanse deep into pores."
+        },
+        {
+          "title": "Gentle Exfoliation",
+          "text": "Lactic Acid exfoliates gently and helps skin stay hydrated."
+        },
+        {
+          "title": "Brightens Skin",
+          "text": "Glycolic Acid lifts dead skin cells to help brighten your skin tone."
+        },
+        {
+          "title": "Controls Oil & Acne",
+          "text": "Salicylic Acid goes into pores to help clear oil."
+        }
+      ],
+      "freeFrom": [
+        "Paraben",
+        "Alcohol",
+        "Sulfate",
+        "Silicone",
+        "Oil",
+        "Cruelty"
+      ],
+      "howToUse": [
+        "Wet your face.",
+        "Pump a small amount into your palm.",
+        "Massage in circular motions on your face, avoiding eyes.",
+        "Rinse thoroughly with water."
+      ],
+      "caution": "Do a patch test first. Use sunscreen in the daytime. Start slowly and use less often if skin feels sensitive.",
+      "faqs": [
+        {
+          "q": "Which acids are in the face wash?",
+          "a": "1% Glycolic Acid, 1% Lactic Acid and 1% Salicylic Acid: 3% AHA-BHA in total."
+        },
+        {
+          "q": "Which skin types is it for?",
+          "a": "The pack states all skin types. Do a patch test first, and use it less often if skin feels sensitive."
+        },
+        {
+          "q": "Should I wear sunscreen?",
+          "a": "Yes. The product guidance is to use sunscreen in the daytime."
+        },
+        {
+          "q": "What is it free from?",
+          "a": "The product listing states paraben free, alcohol free, sulfate free, silicone free, oil free and cruelty free."
+        },
+        {
+          "q": "Where can I buy it?",
+          "a": "On Amazon and Flipkart. The buy buttons on this page take you there."
+        }
+      ],
+      "variants": [
+        "100 ml"
+      ],
+      "marketplaceRating": {
+        "marketplace": "Flipkart",
+        "value": 4.6,
+        "count": 33,
+        "asOf": "2 Dec 2026"
+      },
+      "marketplaces": {
+        "amazon": "https://www.amazon.in/stores/HARMELYHARVEST/page/259439C9-D8A2-479E-899A-32957CC21A92?lp_asin=B0GD7H4729",
+        "flipkart": "https://www.flipkart.com/harmely-harvest-3-aha-bha-glycolic-lactic-salicylic-acids-deeply-cleanses-reduces-acne-controls-excess-oil-brightens-skin-men-women-face-wash/p/itmb62c513dd21a3"
+      }
+    },
+    {
+      "id": "HH-BW-001",
+      "name": "8% AHA-BHA-PHA Exfoliating Body Wash",
+      "slug": "aha-bha-pha-body-wash",
+      "category": "body-care",
+      "type": "Body wash",
+      "shortDescription": "Exfoliating body wash with an 8% AHA-BHA-PHA formulation and Vitamin E.",
+      "description": "8% AHA-BHA-PHA exfoliating body wash with Vitamin E, for rough, bumpy and dull skin.",
+      "price": 214,
+      "originalPrice": 419,
+      "priceNote": "Flipkart price seen on 2 Dec 2026. Final price is set by the marketplace.",
+      "currency": "INR",
+      "images": [
+        "/images/products/body-wash/bw-1.jpg",
+        "/images/products/body-wash/bw-2.jpg",
+        "/images/products/body-wash/bw-3.jpg",
+        "/images/products/body-wash/bw-4.jpg",
+        "/images/products/body-wash/bw-5.jpg",
+        "/images/products/body-wash/bw-6.jpg",
+        "/images/products/body-wash/bw-7.jpg",
+        "/images/products/body-wash/bw-8.jpg"
+      ],
+      "fallbackImage": "/images/products/body-wash/bw-1.jpg",
+      "model3D": null,
+      "shape": "body-wash",
+      "labelTexture": "/images/products/body-wash/label.webp",
+      "modelNote": null,
+      "isActive": true,
+      "netQuantity": "200 ml (6.76 oz)",
+      "skinType": "All skin types",
+      "shelfLife": null,
+      "manufacturer": null,
+      "ingredients": [
+        {
+          "name": "Glycolic Acid",
+          "amount": "5%",
+          "family": "AHA",
+          "description": "Exfoliates dead skin and improves texture.",
+          "role": "Helps lift dead skin cells and smooth texture."
+        },
+        {
+          "name": "Salicylic Acid",
+          "amount": "2%",
+          "family": "BHA",
+          "description": "Unclogs pores and helps smooth rough bumps.",
+          "role": "Goes into pores to help reduce breakouts and bumps."
+        },
+        {
+          "name": "Gluconolactone",
+          "amount": "1%",
+          "family": "PHA",
+          "description": "Mild exfoliation with hydration.",
+          "role": "With Vitamin E, helps skin feel soft and hydrated."
+        },
+        {
+          "name": "Vitamin E",
+          "amount": null,
+          "family": "Vitamin",
+          "description": "Helps skin feel soft and prevents dryness.",
+          "role": "With Gluconolactone, helps skin feel soft and hydrated."
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Gently exfoliates dull, rough skin",
+          "text": "Renews skin for a smoother feel."
+        },
+        {
+          "title": "Brightens and evens skin tone",
+          "text": "Helps skin look brighter and more even."
+        },
+        {
+          "title": "Helps with body acne and pores",
+          "text": "Helps reduce body acne and unclog pores."
+        },
+        {
+          "title": "Smooth, soft and refreshed",
+          "text": "Leaves skin feeling soft and fresh."
+        }
+      ],
+      "freeFrom": [
+        "Paraben",
+        "Alcohol",
+        "Silicone",
+        "Sulfate",
+        "Cruelty"
+      ],
+      "howToUse": [],
+      "caution": null,
+      "faqs": [
+        {
+          "q": "Which active ingredients are in the body wash?",
+          "a": "5% Glycolic Acid, 2% Salicylic Acid and 1% Gluconolactone: 8% AHA-BHA-PHA in total, plus Vitamin E."
+        },
+        {
+          "q": "Which skin types is it for?",
+          "a": "The pack states all skin types."
+        },
+        {
+          "q": "What is it free from?",
+          "a": "The product listing states paraben free, alcohol free, silicone free, sulfate free and cruelty free."
+        },
+        {
+          "q": "Where can I buy it?",
+          "a": "On Flipkart. The Amazon link is coming soon."
+        }
+      ],
+      "variants": [
+        "200 ml"
+      ],
+      "marketplaceRating": {
+        "marketplace": "Flipkart",
+        "value": 4.3,
+        "count": 97,
+        "asOf": "2 Dec 2026"
+      },
+      "marketplaces": {
+        "amazon": "",
+        "flipkart": "https://www.flipkart.com/harmely-harvest-8-aha-bha-pha-exfoliating-body-wash-salicylic-acid-acne-bumps/p/itm9762344012f05?pid=BWSHGVHHR5H9GJC7"
+      }
+    }
+  ]
+}
