@@ -29,7 +29,7 @@ export function ProductCamera() {
     const lam = still ? 60 : 2.6;
     f.far = f.far ? damp(f.far, far, lam, dt) : far;
     f.y = damp(f.y, portrait ? PORTRAIT.y[i] : 0, lam, dt);
-    f.px = damp(f.px, still ? 0 : inp.px, 2.2, dt); f.py = damp(f.py, still ? 0 : inp.py, 2.2, dt);
+    f.px = damp(f.px, still ? 0 : inp.px, 1.4, dt); f.py = damp(f.py, still ? 0 : inp.py, 1.4, dt);
     if (!still) f.t += dt;
 
     // Orbit around the target: choreographed angle + slow idle drift (final chapter) + parallax.
@@ -42,7 +42,7 @@ export function ProductCamera() {
     want.pos.y -= intro * 0.6; want.pos.z -= intro * 0.8;
 
     if (!f.init) { want.cur.copy(want.pos); want.look.copy(want.target); f.init = true; }
-    const l = still ? 60 : 5;
+    const l = still ? 60 : 2.8; // lower = longer, softer glide
     want.cur.set(damp(want.cur.x, want.pos.x, l, dt), damp(want.cur.y, want.pos.y, l, dt), damp(want.cur.z, want.pos.z, l, dt));
     want.look.set(damp(want.look.x, want.target.x, l, dt), damp(want.look.y, want.target.y, l, dt), damp(want.look.z, want.target.z, l, dt));
     cam.position.copy(want.cur);

@@ -226,7 +226,7 @@ export const INGREDIENT_ORBIT = {
 };
 
 /** Scrub smoothing in seconds (ScrollTrigger). Lenis already smooths the scroll itself. */
-export const SCRUB = 0.55;
+export const SCRUB = 0.8;
 
 /** Portrait (phone) framing: camera distance multiplier and vertical composition per chapter. */
 export const PORTRAIT = {

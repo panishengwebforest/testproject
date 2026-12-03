@@ -102,8 +102,8 @@ export function ProductSceneManager({ face, body, onSelectProduct }: SceneManage
     const par = still ? 0 : c.px * 0.06 * k.parallax;
     // A dragged product springs back to its choreographed pose once released.
     if (!c.dragging) { c.face = damp(c.face, 0, 1.6, dt); c.body = damp(c.body, 0, 1.6, dt); }
-    st.yf = damp(st.yf, k.fr + sway + par + c.face + k.fspin * TAU, 5, dt);
-    st.yb = damp(st.yb, k.br + sway * 0.4 + par + c.body + k.bspin * TAU, 5, dt);
+    st.yf = damp(st.yf, k.fr + sway + par + c.face + k.fspin * TAU, 3, dt);
+    st.yb = damp(st.yb, k.br + sway * 0.4 + par + c.body + k.bspin * TAU, 3, dt);
 
     // The Pair: hover lifts a bottle and dims the other; selecting brings it forward.
     const duo = activeScene === CHAPTER_INDEX.pair;

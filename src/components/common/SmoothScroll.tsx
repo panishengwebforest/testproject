@@ -13,7 +13,7 @@ export function SmoothScroll() {
   const path = usePathname();
   useEffect(() => {
     if (reducedMotion() || matchMedia("(pointer: coarse)").matches) return;
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), anchors: { offset: 0 }, autoRaf: false });
+    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, smoothWheel: true, anchors: { offset: 0 }, autoRaf: false });
     const raf = (t: number) => lenis.raf(t * 1000);
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(raf);
