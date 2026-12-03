@@ -14,12 +14,13 @@ import { MarketplaceModal } from "./MarketplaceModal";
 import { MarketplaceButtons } from "./MarketplaceButtons";
 import { Price } from "./Price";
 
-export function ProductThumb({ product: p, sizes }: { product: Product; sizes: string }) {
+export function ProductThumb({ product: p, sizes, eager }: { product: Product; sizes: string; eager?: boolean }) {
   return p.images[0]
-    ? <Image src={p.images[0]} alt={p.name} fill sizes={sizes} className="bg-white object-contain" />
+    ? <Image src={p.images[0]} alt={p.name} fill sizes={sizes} loading={eager ? "eager" : undefined} className="bg-white object-contain" />
     : <div className="stage absolute inset-0 grid place-items-center p-3 text-center text-xs font-semibold text-charcoal">Packaging image coming soon</div>;
 }
-export function ProductCard({ product: p }: { product: Product }) {
+/** `eager`: first row of a listing, so the above-the-fold image is not lazy-loaded (LCP). */
+export function ProductCard({ product: p, eager }: { product: Product; eager?: boolean }) {
   const { has, toggle } = useWishlist(), { add } = useCart();
   const [open, setOpen] = useState<"buy" | "quick" | null>(null);
   const loved = has(p.id);
@@ -27,7 +28,7 @@ export function ProductCard({ product: p }: { product: Product }) {
     <motion.article whileHover={{ y: -6 }} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white">
       <div className="relative aspect-square overflow-hidden">
         <Link href={`/product/${p.slug}`} aria-label={p.name} className="absolute inset-0">
-          <ProductThumb product={p} sizes="(max-width: 640px) 100vw, 40vw" />
+          <ProductThumb product={p} sizes="(max-width: 640px) 100vw, 40vw" eager={eager} />
           {p.images[1] && <Image src={p.images[1]} alt="" fill sizes="(max-width: 640px) 100vw, 40vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />}
         </Link>
         <div className="absolute left-3 top-3 flex flex-col gap-2">

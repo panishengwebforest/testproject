@@ -10,8 +10,8 @@ import { search } from "@/lib/products";
 import { Modal } from "@/components/common/Modal";
 import { Wordmark } from "@/components/common/Wordmark";
 
-const NAV = [["Home", "/"], ["Shop", "/shop"], ["Face Care", "/category/face-care"], ["Body Care", "/category/body-care"], ["About Us", "/about"], ["Contact", "/contact"]];
-const Badge = ({ n }: { n: number }) => n > 0 ? <span className="absolute -right-0.5 -top-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-charcoal">{n}</span> : null;
+const NAV = [["Home", "/"], ["Shop", "/shop"], ["Face Care", "/category/face-care"], ["Body Care", "/category/body-care"], ["About", "/about"], ["Contact", "/contact"]];
+const Badge = ({ n }: { n: number }) => n > 0 ? <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 text-[9px] font-bold text-ink">{n}</span> : null;
 
 function SearchDialog({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
@@ -29,32 +29,48 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
+/**
+ * Minimal sticky nav. Hides while scrolling down, returns on scroll up. On the homepage it stays
+ * transparent and switches ink/ivory with the chapter tone (html[data-tone]) so it is legible on
+ * every chapter colour; elsewhere it gains a soft ivory veil once the page scrolls.
+ */
 export function Header() {
-  const path = usePathname();
-  const [solid, setSolid] = useState(false), [menu, setMenu] = useState(false), [find, setFind] = useState(false);
+  const path = usePathname(), home = path === "/";
+  const [hidden, setHidden] = useState(false), [scrolled, setScrolled] = useState(false), [overFooter, setOverFooter] = useState(false);
+  const [menu, setMenu] = useState(false), [find, setFind] = useState(false);
   const { count } = useCart(), { ids } = useWishlist();
   useEffect(() => {
-    const f = () => setSolid(scrollY > 30); f();
+    let last = scrollY;
+    const f = () => {
+      const y = scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - last) > 6) { setHidden(y > last && y > 140); last = y; }
+      const foot = document.querySelector("footer");
+      setOverFooter(!!foot && foot.getBoundingClientRect().top < 64);
+    };
+    f();
     addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f);
   }, []);
-  useEffect(() => { setMenu(false); setFind(false); }, [path]);
+  useEffect(() => { setMenu(false); setFind(false); setHidden(false); }, [path]);
+  const veil = !home && scrolled && !menu;
   return (
-    <header className={`sticky top-0 z-50 transition-colors duration-300 ${solid || menu ? "bg-ivory/95 text-forest shadow-[0_1px_0_rgb(38_60_50/.12)] backdrop-blur" : path === "/" ? "bg-transparent text-ivory" : "bg-transparent"}`}>
+    <header data-over-footer={overFooter || undefined} data-home={home || undefined}
+      className={`site-header sticky top-0 z-50 transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${hidden && !menu ? "-translate-y-full" : ""} ${veil ? "bg-ivory/80 backdrop-blur-md" : ""} ${menu ? "bg-ivory text-ink" : ""}`}>
       <div className="wrap flex h-18 items-center justify-between gap-4">
-        <Link href="/" aria-label="HARMELY HARVEST home"><Wordmark className="text-base sm:text-lg" /></Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 text-sm font-medium lg:flex">
-          {NAV.map(([l, h]) => <Link key={h} href={h} aria-current={path === h ? "page" : undefined} className="relative py-2 hover:opacity-70">{l}{path === h && <motion.span layoutId="nav" className="absolute inset-x-0 bottom-0 h-0.5 bg-gold" />}</Link>)}
+        <Link href="/" aria-label="HARMELY HARVEST home" className="text-[0.95rem] sm:text-base"><Wordmark /></Link>
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+          {NAV.map(([l, h]) => <Link key={h} href={h} aria-current={path === h ? "page" : undefined} className={`link-u text-[0.72rem] font-semibold uppercase tracking-[0.18em] ${path === h ? "is-current" : ""}`}>{l}</Link>)}
         </nav>
-        <div className="flex items-center">
-          <button type="button" className="icon-btn" aria-label="Search" onClick={() => setFind(true)}><Search size={19} /></button>
-          <Link href="/wishlist" className="icon-btn relative" aria-label={`Wishlist, ${ids.length} items`}><Heart size={19} /><Badge n={ids.length} /></Link>
-          <Link href="/cart" className="icon-btn relative" aria-label={`Cart, ${count} items`}><ShoppingBag size={19} /><Badge n={count} /></Link>
-          <button type="button" className="icon-btn lg:hidden" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button>
+        <div className="-mr-2 flex items-center">
+          <button type="button" className="icon-btn" aria-label="Search" onClick={() => setFind(true)}><Search size={17} strokeWidth={1.5} /></button>
+          <Link href="/wishlist" className="icon-btn relative" aria-label={`Wishlist, ${ids.length} items`}><Heart size={17} strokeWidth={1.5} /><Badge n={ids.length} /></Link>
+          <Link href="/cart" className="icon-btn relative" aria-label={`Cart, ${count} items`}><ShoppingBag size={17} strokeWidth={1.5} /><Badge n={count} /></Link>
+          <button type="button" className="icon-btn lg:hidden" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}</button>
         </div>
       </div>
       <AnimatePresence>{menu && (
-        <motion.nav aria-label="Mobile" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden bg-ivory lg:hidden">
-          <ul className="wrap pb-6">{NAV.map(([l, h]) => <li key={h}><Link href={h} onClick={() => setMenu(false)} className="block border-b border-forest/10 py-3.5 text-lg font-semibold">{l}</Link></li>)}</ul>
+        <motion.nav aria-label="Mobile" initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden bg-ivory lg:hidden">
+          <ul className="wrap pb-8 pt-2">{NAV.map(([l, h]) => <li key={h}><Link href={h} onClick={() => setMenu(false)} className="block border-b border-ink/10 py-4 font-display text-3xl">{l}</Link></li>)}</ul>
         </motion.nav>)}</AnimatePresence>
       {find && <SearchDialog onClose={() => setFind(false)} />}
     </header>

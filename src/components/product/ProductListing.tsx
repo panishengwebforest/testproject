@@ -29,7 +29,7 @@ export function ProductListing({ fixedCategory, initialQuery = "" }: { fixedCate
           <label className="relative"><span className="sr-only">Search products</span><Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-60" /><input className="field !pl-11" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products or ingredients" /></label>
           <label><span className="sr-only">Sort products</span><select className="field" value={sort} onChange={(e) => setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label>
         </div>
-        {list.length ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        {list.length ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{list.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 3} />)}</div>
           : <div className="rounded-3xl bg-cream p-12 text-center"><p className="mb-5">No products match “{q}”.</p><Button variant="outline" onClick={() => setQ("")}>Clear search</Button></div>}
       </>)}
     </>

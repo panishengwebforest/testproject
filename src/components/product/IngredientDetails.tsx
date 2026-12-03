@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Ingredient } from "@/types/product";
-import { reducedMotion } from "@/lib/animations";
+import { reducedMotion } from "@/lib/gsap";
 const MoleculeScene = dynamic(() => import("@/components/3d/MoleculeScene"), { ssr: false });
 export function IngredientDetails({ ingredients }: { ingredients: Ingredient[] }) {
   const [i, setI] = useState(0), [seen, setSeen] = useState(false), [visible, setVisible] = useState(false), [still, setStill] = useState(false);

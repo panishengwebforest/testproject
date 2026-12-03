@@ -5,7 +5,7 @@ import { Component, useCallback, useEffect, useRef, useState, type KeyboardEvent
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import type { Product } from "@/types/product";
 import type { Control } from "./ProductScene";
-import { ScrollTrigger, reducedMotion } from "@/lib/animations";
+import { ScrollTrigger, reducedMotion } from "@/lib/gsap";
 import { Loader } from "@/components/common/Loader";
 
 const ProductScene = dynamic(() => import("./ProductScene"), { ssr: false, loading: () => <Loader /> });

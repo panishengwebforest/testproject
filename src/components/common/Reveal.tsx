@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
-import { gsap, reducedMotion } from "@/lib/animations";
+import { gsap, reducedMotion } from "@/lib/gsap";
 export function Reveal({ children, className = "", stagger = false }: { children: ReactNode; className?: string; stagger?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

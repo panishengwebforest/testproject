@@ -1,30 +1,20 @@
 "use client";
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
+import "./threeConsole";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Center, Environment, Lightformer, useGLTF } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 import type { Product } from "@/types/product";
 import { product3D } from "@/lib/product3d";
-import { FaceWash3D } from "./FaceWash3D";
-import { BodyWash3D } from "./BodyWash3D";
+import { FaceWashModel } from "./FaceWashModel";
+import { BodyWashModel } from "./BodyWashModel";
 import { ProductHotspots } from "./ProductHotspots";
 
 export interface Control { drag: number; dragging: boolean; zoom: number; scroll: number }
 
-function GLBModel({ url }: { url: string }) {
-  const { scene } = useGLTF(url);
-  const { object, scale } = useMemo(() => {
-    const object = scene.clone();
-    const size = new THREE.Box3().setFromObject(object).getSize(new THREE.Vector3());
-    return { object, scale: 3.5 / (size.y || 1) };
-  }, [scene]);
-  return <Center><primitive object={object} scale={scale} /></Center>;
-}
-
+/** Same model pipeline as the homepage scene (GLB -> procedural -> image). */
 export function Model({ product, low }: { product: Product; low: boolean }) {
-  if (product.model3D) return <GLBModel url={product.model3D} />;
-  if (product.shape === "face-wash" && product.labelTexture) return <FaceWash3D labelTexture={product.labelTexture} low={low} />;
-  return <BodyWash3D labelTexture={product.labelTexture} low={low} />;
+  return product.shape === "face-wash" ? <FaceWashModel product={product} low={low} /> : <BodyWashModel product={product} low={low} />;
 }
 
 function Particles({ count }: { count: number }) {

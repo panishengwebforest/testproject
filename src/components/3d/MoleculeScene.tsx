@@ -20,13 +20,13 @@ function Bond({ a, b }: { a: Atom; b: Atom }) {
   return <mesh position={pos} quaternion={quat}><cylinderGeometry args={[0.1, 0.1, len, 16]} /><meshPhysicalMaterial color="#efe8dc" roughness={0.3} clearcoat={0.5} /></mesh>;
 }
 /** Ball-and-stick mesh without its own canvas, for use inside any scene. */
-export function MoleculeMesh({ name }: { name: string }) {
+export function MoleculeMesh({ name, carbon = "#7fb793", oxygen = "#d3b57c" }: { name: string; carbon?: string; oxygen?: string }) {
   const m = MOLECULES[name];
-  if (!m) return <mesh><sphereGeometry args={[1.3, 32, 32]} /><meshPhysicalMaterial color="#d8b56c" roughness={0.08} clearcoat={1} /></mesh>;
+  if (!m) return <mesh><sphereGeometry args={[1.3, 32, 32]} /><meshPhysicalMaterial color={oxygen} roughness={0.08} clearcoat={1} /></mesh>;
   return (
     <group>
       {m.bonds.map(([i, j]) => <Bond key={`${i}-${j}`} a={m.atoms[i]} b={m.atoms[j]} />)}
-      {m.atoms.map(([el, x, y, z], i) => <mesh key={i} position={[x, y, z]}><sphereGeometry args={[el === "O" ? 0.4 : 0.34, 24, 24]} /><meshPhysicalMaterial color={el === "O" ? "#d3b57c" : "#7fb793"} roughness={0.18} clearcoat={1} /></mesh>)}
+      {m.atoms.map(([el, x, y, z], i) => <mesh key={i} position={[x, y, z]}><sphereGeometry args={[el === "O" ? 0.4 : 0.34, 24, 24]} /><meshPhysicalMaterial color={el === "O" ? oxygen : carbon} roughness={0.18} clearcoat={1} /></mesh>)}
     </group>
   );
 }
